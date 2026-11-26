@@ -1,7 +1,6 @@
 # Part 6 — Final Project: Production-ready AI Agent
 
-Bạn tự xây một AI agent đủ chuẩn production từ **bản khung** trong thư mục này, kết hợp mọi thứ đã học ở Part 1–5.
-Mọi file đều đã có sẵn, phần việc của bạn nằm ở các chỗ ghi `TODO`. Bản khung chạy được nhưng **chưa đạt tiêu chí nào**.
+Agent trong thư mục này kết hợp các phần Part 1–5. Redis giữ giới hạn theo API key và ngân sách dùng chung giữa các worker. Mock LLM chạy local với ngân sách mặc định 10 USD mô phỏng mỗi tháng UTC.
 
 Bài chỉ được tính hoàn thành khi script chấm báo **`PASS 12/12`**:
 
@@ -84,18 +83,22 @@ Script tự khởi động agent của bạn, gọi API thật, build và chạy
 ```bash
 pip install -r requirements.txt
 cp .env.example .env
+# Điền AGENT_API_KEY trong .env trước khi gọi /ask.
 
-# Chạy nhanh không cần Docker (cần Redis riêng nếu muốn test rate limit thật)
-AGENT_API_KEY=dev-key uvicorn app.main:app --reload
+# Chạy nhanh với Redis đã có tại REDIS_URL
+uvicorn app.main:app --reload
 
 # Chạy cả agent + redis
 docker compose up --build
 
 curl http://localhost:8000/health
+curl http://localhost:8000/ready
 curl -X POST http://localhost:8000/ask \
-     -H "X-API-Key: dev-key" -H "Content-Type: application/json" \
+     -H "X-API-Key: $AGENT_API_KEY" -H "Content-Type: application/json" \
      -d '{"question": "What is deployment?"}'
 ```
+
+Đặt `AGENT_API_KEY` trong terminal gửi `curl` bằng cùng giá trị đã cấu hình cho server. `/health` kiểm tra tiến trình. `/ready` trả `503` khi agent chưa kết nối được Redis.
 
 ---
 

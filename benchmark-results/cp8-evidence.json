@@ -1,0 +1,49 @@
+{
+  "seconds_to_firing": {
+    "AgentHighErrorRate": 87.5,
+    "AgentHighLatencyP95": 148.0
+  },
+  "traces": {
+    "slow": {
+      "trace_id": "c30027e0564d864a93ad8ef788664289",
+      "total_ms": 1715.811,
+      "llm_ms": 1698.368,
+      "span": "chat mock-llm-small",
+      "span_id": "75b40a867a4c73bf",
+      "log": {
+        "ts": "2026-11-26T10:08:40.698754+00:00",
+        "level": "INFO",
+        "service": "observable-agent",
+        "instance": "8c092bae2448",
+        "event": "llm_call",
+        "trace_id": "c30027e0564d864a93ad8ef788664289",
+        "span_id": "8c40401af421272e",
+        "request_id": "3ad75f157e61",
+        "model": "mock-llm-small",
+        "agent_version": "v2",
+        "input_tokens": 95,
+        "output_tokens": 55,
+        "cost_usd": 4.7e-05,
+        "llm_ms": 1697.6
+      }
+    },
+    "error": {
+      "trace_id": "6473b1483fc625b5615e658ce833cf43",
+      "total_ms": 115.416,
+      "llm_ms": 89.115,
+      "span": "chat mock-llm-small",
+      "span_id": "2daf0dfadb2af1e2",
+      "log": {
+        "ts": "2026-11-26T10:35:32.787522+00:00",
+        "level": "INFO",
+        "service": "observable-agent",
+        "instance": "4e9055265d92",
+        "event": "llm_error",
+        "trace_id": "6473b1483fc625b5615e658ce833cf43",
+        "span_id": "632c445731f18394",
+        "request_id": "ecd9c84db863",
+        "error": "Upstream LLM error: 503 Service Unavailable (mock)"
+      }
+    }
+  }
+}
